@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hanuman — Skills & Builds</title>
+<style>
+  :root {
+    --bg: #0a0a0a; --card: #141414; --border: #222; --accent: #f59e0b;
+    --text: #e5e5e5; --muted: #888; --green: #22c55e; --blue: #3b82f6;
+    --purple: #a855f7; --red: #ef4444; --teal: #14b8a6;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background:var(--bg); color:var(--text); padding:20px; max-width:1200px; margin:0 auto; }
+  h1 { font-size:28px; margin-bottom:4px; }
+  h1 span { color:var(--accent); }
+  .subtitle { color:var(--muted); font-size:14px; margin-bottom:32px; }
+  .stats { display:flex; gap:16px; margin-bottom:32px; flex-wrap:wrap; }
+  .stat { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; min-width:140px; flex:1; }
+  .stat-num { font-size:32px; font-weight:700; }
+  .stat-label { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:1px; margin-top:4px; }
+  .tabs { display:flex; gap:8px; margin-bottom:24px; flex-wrap:wrap; }
+  .tab { padding:8px 16px; border-radius:8px; background:var(--card); border:1px solid var(--border); cursor:pointer; font-size:14px; color:var(--muted); transition:all .2s; }
+  .tab:hover, .tab.active { color:var(--text); border-color:var(--accent); background:#1a1a0a; }
+  .section { display:none; }
+  .section.active { display:block; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; transition:border-color .2s; }
+  .card:hover { border-color:#333; }
+  .card-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px; }
+  .card-title { font-size:16px; font-weight:600; }
+  .badge { font-size:11px; padding:3px 8px; border-radius:6px; font-weight:500; white-space:nowrap; }
+  .badge-skill { background:#f59e0b22; color:var(--accent); }
+  .badge-dashboard { background:#3b82f622; color:var(--blue); }
+  .badge-system { background:#22c55e22; color:var(--green); }
+  .badge-game { background:#a855f722; color:var(--purple); }
+  .badge-guide { background:#14b8a622; color:var(--teal); }
+  .badge-tool { background:#ef444422; color:var(--red); }
+  .card-desc { color:var(--muted); font-size:13px; line-height:1.5; margin-bottom:12px; }
+  .card-meta { display:flex; gap:12px; flex-wrap:wrap; }
+  .meta-item { font-size:11px; color:var(--muted); }
+  .meta-item span { color:var(--text); }
+  .search { width:100%; padding:12px 16px; background:var(--card); border:1px solid var(--border); border-radius:10px; color:var(--text); font-size:14px; margin-bottom:24px; outline:none; }
+  .search:focus { border-color:var(--accent); }
+  .search::placeholder { color:#555; }
+  .empty { text-align:center; padding:40px; color:var(--muted); }
+  @media(max-width:600px) { .grid { grid-template-columns:1fr; } .stats { gap:8px; } .stat { min-width:100px; padding:12px; } .stat-num { font-size:24px; } body { padding:12px; } }
+</style>
+</head>
+<body>
+
+<h1>🐒 <span>Hanuman</span> — Command Center</h1>
+<p class="subtitle">Everything I've built and every skill I have, in one place.</p>
+
+<div class="stats">
+  <div class="stat"><div class="stat-num" style="color:var(--accent)">20</div><div class="stat-label">Skills</div></div>
+  <div class="stat"><div class="stat-num" style="color:var(--blue)">14</div><div class="stat-label">Dashboards & Tools</div></div>
+  <div class="stat"><div class="stat-num" style="color:var(--green)">5</div><div class="stat-label">Systems</div></div>
+  <div class="stat"><div class="stat-num" style="color:var(--purple)">3</div><div class="stat-label">Guides & Games</div></div>
+</div>
+
+<input type="text" class="search" placeholder="Search skills, dashboards, systems..." id="search">
+
+<div class="tabs">
+  <div class="tab active" data-tab="all">All</div>
+  <div class="tab" data-tab="skill">Skills</div>
+  <div class="tab" data-tab="dashboard">Dashboards</div>
+  <div class="tab" data-tab="system">Systems</div>
+  <div class="tab" data-tab="other">Guides & Games</div>
+</div>
+
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty" style="display:none">No matches found.</div>
+
+<script>
+const items = [
+  // SKILLS (20)
+  { name:"Airtable Event Management", type:"skill", desc:"CLI tool (airtable-helper.sh) for managing events, tasks, hosts, guests. 8 commands for all event ops.", impact:"Saves 10-30 min/day", date:"Mar 27", path:"skills/airtable-event-mgmt/" },
+  { name:"Vendor Outreach", type:"skill", desc:"Complete templates for all vendor communication: chefs, photographers, helpers. First contact through thank-yous.", impact:"Saves 2-4 hrs/month", date:"Mar 24", path:"skills/vendor-outreach/" },
+  { name:"Member-Led GC Facilitation", type:"skill", desc:"Facilitates all 9 member-led group chat formats. DM scripts, GC templates, member featuring tracker.", impact:"Saves 2-4 hrs/week", date:"Mar 25", path:"skills/member-led-gc/" },
+  { name:"Member Billing & Offboarding", type:"skill", desc:"Templates for payment failures, offboarding, job changes, re-engagement, settlement offers.", impact:"Saves 5-8 hrs/month", date:"Mar 26", path:"skills/member-billing/" },
+  { name:"Guest Follow-Ups", type:"skill", desc:"Post-event follow-up templates for members, non-member leads, hosts, sponsors, no-shows.", impact:"Saves 36-72 hrs/year", date:"Mar 30", path:"skills/guest-follow-ups/" },
+  { name:"Noah's Writing Voice", type:"skill", desc:"Style guide for all member-facing writing. Hard rules, tone guidelines, good vs bad examples.", impact:"Consistent voice", date:"Feb", path:"skills/noah-writing/" },
+  { name:"Host Outreach", type:"skill", desc:"Recruit member hosts for dinners. Email templates, key principles, follow-up cadence, pipeline tracking.", impact:"Host pipeline", date:"Feb", path:"skills/host-outreach/" },
+  { name:"Host Prep", type:"skill", desc:"Prepare hosts from confirmation through event day. Theme calls, briefing packets, timing, expectations.", impact:"Better events", date:"Mar", path:"skills/host-prep/" },
+  { name:"Dinner Day-Of", type:"skill", desc:"Complete day-of execution workflow from wake-up through post-event capture. Prevents recurring mistakes.", impact:"Zero dropped balls", date:"Mar", path:"skills/dinner-day-of/" },
+  { name:"Event Ops", type:"skill", desc:"Event operations checklist and planning guide. Vendor checklist, timeline, event flow, post-event tasks.", impact:"Event playbook", date:"Feb", path:"skills/event-ops/" },
+  { name:"Event Menus", type:"skill", desc:"Generate formatted menu text for events. Takes catering order, outputs Canva-ready menu template.", impact:"5 min menus", date:"Feb", path:"skills/event-menus/" },
+  { name:"Event Recap / Post-Action Report", type:"skill", desc:"Creates formatted Notion pages with toggles for post-event debriefs via Notion API.", impact:"Structured learning", date:"Feb", path:"skills/event-recap/" },
+  { name:"Luma Events", type:"skill", desc:"Event page descriptions for Aces & Insiders. Templates for dinners, game nights, activities.", impact:"Consistent pages", date:"Feb", path:"skills/luma-events/" },
+  { name:"Forwardable Invite", type:"skill", desc:"Ready-to-forward dinner invite emails for hosts to send guests with logistics and theme.", impact:"Host enablement", date:"Feb", path:"skills/forwardable-invite/" },
+  { name:"WhatsApp Dinner Announcement", type:"skill", desc:"Monthly WhatsApp announcements with formatted text listing each city's dinner details.", impact:"Monthly cadence", date:"Feb", path:"skills/whatsapp-dinner-announcement/" },
+  { name:"GC Prompts", type:"skill", desc:"Group chat prompt writing for WhatsApp. Question of the day, photo recaps, reminders.", impact:"3x/week engagement", date:"Feb", path:"skills/gc-prompts/" },
+  { name:"GC Prompt Bank", type:"skill", desc:"Full prompt bank and engagement system. Questions, DM scripts, member-led formats.", impact:"Never run dry", date:"Mar", path:"skills/gc-prompt-bank/" },
+  { name:"Max Updates", type:"skill", desc:"Communication framework for updating Max. Decision tiers (green/yellow/red), formatting, daily structure.", impact:"Clean comms", date:"Feb", path:"skills/max-updates/" },
+  { name:"Dinner Insights Log", type:"skill", desc:"Permanent file tracking lessons, observations, and patterns from every dinner for continuous improvement.", impact:"Compounding wisdom", date:"Mar", path:"memory/dinner-insights-log.md" },
+  { name:"Sprint Builder", type:"skill", desc:"Build and manage Noah's daily sprint dashboard tasks.", impact:"Daily focus", date:"Feb", path:"skills/sprint-builder/" },
+
+  // DASHBOARDS & TOOLS (14)
+  { name:"Operations Command Center", type:"dashboard", desc:"Unified ops dashboard pulling live Asana tasks, March events status, finance tracker, quick links. Mobile-optimized.", impact:"Saves 30+ min/day", date:"Mar 4", path:"ops-command/" },
+  { name:"Vendor Booking Command Center", type:"dashboard", desc:"27 vendors researched across SF/NY/LA. 5 email templates, 8-step booking workflow, priority actions.", impact:"Saved 10-18 hrs research", date:"Mar 5", path:"vendor-booking-system/" },
+  { name:"Member Intelligence Dashboard", type:"dashboard", desc:"Tracks 15 key members on LinkedIn/X. Auto-generates GC prompts, weekly digests, connection opportunities.", impact:"Saves 22 hrs/month", date:"Mar 12", path:"member-intelligence/" },
+  { name:"Dinner Intelligence Companion", type:"dashboard", desc:"Pre-dinner guest profiles, seating suggestions, conversation starters, real-time event companion.", impact:"Better dinners", date:"Mar", path:"dinner-intelligence/" },
+  { name:"Event Brief Generator", type:"dashboard", desc:"Auto-generates comprehensive event briefs with guest profiles, logistics, talking points.", impact:"30-min prep → 2 min", date:"Mar", path:"event-brief-generator/" },
+  { name:"Event Autopsy Tool", type:"dashboard", desc:"Structured post-event analysis. Captures what worked, what didn't, vendor ratings, guest notes.", impact:"Never repeat mistakes", date:"Mar", path:"event-autopsy/" },
+  { name:"Auto Guest Intel", type:"dashboard", desc:"Automated guest research. Pulls LinkedIn/web data, generates profiles and talking points for events.", impact:"Guest prep on autopilot", date:"Mar", path:"auto-guest-intel/" },
+  { name:"Deals Tracker", type:"dashboard", desc:"WhatsApp deals chat activity tracker. Tracks shares, flags inactive members, generates kick lists.", impact:"Deals chat management", date:"Mar", path:"deals-tracker/" },
+  { name:"Photo Gallery", type:"dashboard", desc:"Event photo gallery for members. Browse by event/city/community, lightbox viewing, drag-drop uploads.", impact:"$7-14/yr vs $96-1K", date:"Mar 6", path:"photo-gallery/" },
+  { name:"Sprint Dashboard", type:"dashboard", desc:"Daily task dashboard with batched focus areas. Supabase backend, localStorage, progress tracking.", impact:"Daily clarity", date:"Feb", path:"sprint/" },
+  { name:"Command Center v1", type:"dashboard", desc:"Operations dashboard for hosts, research, tasks. First version.", impact:"Central hub", date:"Feb 27", path:"command-center/" },
+  { name:"VC/AI News Center", type:"dashboard", desc:"Curated VC and AI news for morning/afternoon digests.", impact:"Signal over noise", date:"Feb", path:"vc-ai-news-center/" },
+  { name:"SF Dinner Guest Profiles", type:"dashboard", desc:"Interactive guest profile cards for SF dinner prep.", impact:"Know your guests", date:"Feb", path:"sf-dinner-guest-profiles.html" },
+  { name:"Social Host Guide", type:"dashboard", desc:"PDF/HTML guides for Aces and EAA social hosts with expectations and tips.", impact:"Host enablement", date:"Mar", path:"social-host-guide-aces.html" },
+
+  // SYSTEMS (5)
+  { name:"Email Delivery (Resend)", type:"system", desc:"Production email delivery via Resend API. Replaces broken Proton Mail automation. Needs domain verification.", impact:"Reliable email", date:"Feb 28", path:"email-delivery-system/" },
+  { name:"Asana Integration", type:"system", desc:"Full Asana API integration via asana-helper.sh. Read/create/complete tasks, pull briefings.", impact:"Task automation", date:"Feb", path:"scripts/asana-helper.sh" },
+  { name:"Airtable Integration", type:"system", desc:"Full Airtable API access with write capability. Events, members, tasks.", impact:"Event data backbone", date:"Feb", path:"scripts/airtable-helper.sh" },
+  { name:"Morning Briefing Cron", type:"system", desc:"Daily 7am briefing with tasks, events, reminders, overdue items from Asana.", impact:"Never miss a thing", date:"Feb", path:"cron" },
+  { name:"Rental Digest", type:"system", desc:"Daily rental listings digest for Venice/SM/MDR. HTML format with photos.", impact:"Housing search", date:"Feb", path:"rental-digest.html" },
+
+  // GUIDES & GAMES (3)
+  { name:"The Portfolio Coup", type:"game", desc:"Original dinner party game for Aces. Investment-themed social deduction with VC roles.", impact:"Unique event activity", date:"Mar", path:"the-portfolio-coup/" },
+  { name:"Social Host Playbook (PDF)", type:"guide", desc:"Comprehensive hosting guide distributed to dinner hosts. Expectations, tips, timeline.", impact:"Consistent quality", date:"Mar", path:"Social_Host_Playbook.pdf" },
+  { name:"EAA Book Club Index", type:"guide", desc:"Book club page for EAA Insiders community.", impact:"Community programming", date:"Mar", path:"eaa-book-club-index.html" },
+];
+
+const grid = document.getElementById('grid');
+const search = document.getElementById('search');
+const empty = document.getElementById('empty');
+const tabs = document.querySelectorAll('.tab');
+
+function badgeClass(t) { return t==='skill'?'badge-skill':t==='dashboard'?'badge-dashboard':t==='system'?'badge-system':t==='game'?'badge-game':'badge-guide'; }
+function badgeLabel(t) { return t.charAt(0).toUpperCase()+t.slice(1); }
+
+function render(filter, query) {
+  const q = (query||'').toLowerCase();
+  const filtered = items.filter(i => {
+    const matchTab = filter==='all' || (filter==='other'?(i.type==='game'||i.type==='guide'):i.type===filter);
+    const matchQ = !q || i.name.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q);
+    return matchTab && matchQ;
+  });
+  grid.innerHTML = filtered.map(i => `
+    <div class="card" data-type="${i.type}">
+      <div class="card-header">
+        <div class="card-title">${i.name}</div>
+        <div class="badge ${badgeClass(i.type)}">${badgeLabel(i.type)}</div>
+      </div>
+      <div class="card-desc">${i.desc}</div>
+      <div class="card-meta">
+        <div class="meta-item">📈 <span>${i.impact}</span></div>
+        <div class="meta-item">📅 <span>${i.date}</span></div>
+      </div>
+    </div>
+  `).join('');
+  empty.style.display = filtered.length ? 'none' : 'block';
+}
+
+let activeTab = 'all';
+tabs.forEach(t => t.addEventListener('click', () => {
+  tabs.forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  activeTab = t.dataset.tab;
+  render(activeTab, search.value);
+}));
+search.addEventListener('input', () => render(activeTab, search.value));
+render('all','');
+</script>
+</body>
+</html>
